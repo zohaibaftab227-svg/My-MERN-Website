@@ -1,0 +1,16 @@
+import api from './api';
+export const getProducts = (params) => api.get('/products', { params }).then((r) => r.data);
+export const getBrands = () => api.get('/products/brands').then((r) => r.data);
+export const getProduct = (id) => api.get(`/products/${id}`).then((r) => r.data);
+export const getRecommendations = (id) => api.get(`/products/${id}/recommendations`).then((r) => r.data);
+export const getRecommendedForMe = () => api.get('/products/recommended/me').then((r) => r.data);
+export const createProduct = (data) => api.post('/products', data).then((r) => r.data);
+export const updateProduct = (id, data) => api.put(`/products/${id}`, data).then((r) => r.data);
+export const deleteProduct = (id) => api.delete(`/products/${id}`).then((r) => r.data);
+export const getCategories = () => api.get('/categories').then((r) => r.data);
+export const createCategory = (data) => api.post('/categories', data).then((r) => r.data);
+export const updateCategory = (id, data) => api.put(`/categories/${id}`, data).then((r) => r.data);
+export const deleteCategory = (id) => api.delete(`/categories/${id}`).then((r) => r.data);
+export const getReviews = (productId) => api.get(`/reviews/product/${productId}`).then((r) => r.data);
+export const createReview = (data) => api.post('/reviews', data).then((r) => r.data);
+export const deleteReview = (id) => api.delete(`/reviews/${id}`).then((r) => r.data);

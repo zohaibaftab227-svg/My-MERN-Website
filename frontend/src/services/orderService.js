@@ -1,0 +1,15 @@
+import api from './api';
+export const createOrder = (data) => api.post('/orders', data).then((r) => r.data);
+export const createGuestOrder = (data) => api.post('/orders/guest', data).then((r) => r.data);
+export const getMyOrders = () => api.get('/orders/my').then((r) => r.data);
+export const getAllOrders = (params) => api.get('/orders', { params }).then((r) => r.data);
+export const getOrder = (id) => api.get(`/orders/${id}`).then((r) => r.data);
+export const getInvoice = (id) => api.get(`/orders/${id}/invoice`).then((r) => r.data);
+export const updateOrderStatus = (id, data) => api.put(`/orders/${id}/status`, data).then((r) => r.data);
+export const cancelOrder = (id) => api.put(`/orders/${id}/cancel`).then((r) => r.data);
+export const refundOrder = (id, reason) => api.post(`/orders/${id}/refund`, { reason }).then((r) => r.data);
+export const verifyPayment = (data) => api.post('/payments/verify', data).then((r) => r.data);
+export const verifyGuestPayment = (data) => api.post('/payments/verify-guest', data).then((r) => r.data);
+export const createIntent = (data) => api.post('/payments/create-intent', data).then((r) => r.data);
+export const getPayments = () => api.get('/payments').then((r) => r.data);
+export const trackOrder = (trackingId) => api.get(`/track/${encodeURIComponent(trackingId)}`).then((r) => r.data);
